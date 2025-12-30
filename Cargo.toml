@@ -1,0 +1,39 @@
+[package]
+name = "config-script-transform"
+version = "0.1.0"
+edition = "2021"
+description = "A CLI tool to transform YAML configurations using JavaScript scripts"
+authors = ["mihomo-config-tran"]
+
+[[bin]]
+name = "config-script-transform"
+path = "src/main.rs"
+
+[dependencies]
+# JavaScript execution
+boa_engine = "0.21.0"
+
+# JSON/YAML processing
+serde_json = "1.0"
+serde_yaml = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+
+# CLI arguments
+clap = { version = "4.5", features = ["derive", "cargo"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Utilities
+parking_lot = "0.12"
+smartstring = { version = "1.0", features = ["serde"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+[dev-dependencies]
+tempfile = "3.8"
+assert_cmd = "2.0"
+predicates = "3.0"
